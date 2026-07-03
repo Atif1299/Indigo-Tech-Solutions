@@ -1,22 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0716;
-  --color-ink-2: #110b21;
-  --color-surface: #161027;
-  --color-line: rgba(167, 139, 250, 0.14);
-  --color-violet: #8b5cf6;
-  --color-violet-deep: #4c1d95;
-  --color-violet-soft: #c4b5fd;
-  --color-cream: #f4f1fa;
-  --color-muted: #a49bc2;
+  /* Core palette - Indigo primary */
+  --color-ink: #1e1b4b;
+  --color-ink-2: #312e81;
+  --color-surface: #ffffff;
+  --color-line: rgba(99, 102, 241, 0.12);
+  --color-line-light: rgba(226, 232, 240, 0.9);
 
-  --font-display: var(--font-instrument), Georgia, serif;
+  /* Indigo spectrum */
+  --color-indigo: #4f46e5;
+  --color-indigo-deep: #3730a3;
+  --color-indigo-soft: #818cf8;
+  --color-indigo-glow: rgba(79, 70, 229, 0.4);
+
+  /* Legacy aliases for compatibility */
+  --color-violet: #4f46e5;
+  --color-violet-deep: #3730a3;
+  --color-violet-soft: #818cf8;
+
+  /* Section backgrounds */
+  --color-section-light: #fafafa;
+  --color-section-white: #ffffff;
+  --color-section-soft: #f8f7fc;
+  --color-section-accent: #f5f3ff;
+  --color-section-accent-2: #ede9fe;
+  --color-section-dark: #1e1b4b;
+
+  /* Text on light backgrounds */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Neutrals (legacy) */
+  --color-cream: #0f172a;
+  --color-muted: #64748b;
+  --color-soft-gray: #e2e8f0;
+
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-grotesk), system-ui, sans-serif;
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-pulse-slow: pulseSlow 6s ease-in-out infinite;
+  --animate-orbit: orbit 20s linear infinite;
 
   @keyframes marquee {
     from {
@@ -44,11 +71,43 @@
       opacity: 1;
     }
   }
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes heroStatusPulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.65;
+      transform: scale(0.92);
+    }
+  }
+  @keyframes heroWorkflowFlow {
+    0% {
+      stroke-dashoffset: 24;
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0.35;
+    }
+  }
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.4);
-  color: #f4f1fa;
+  background: rgba(79, 70, 229, 0.2);
+  color: #0f172a;
 }
 
 html {
@@ -56,20 +115,78 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-section-light);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 
-/* Film grain overlay — kills the flat "AI render" feel */
+/* Section rhythm utilities */
+.section-light {
+  background-color: var(--color-section-light);
+  color: var(--color-text-primary);
+}
+
+.section-white {
+  background-color: var(--color-section-white);
+  color: var(--color-text-primary);
+}
+
+.section-soft {
+  background-color: var(--color-section-soft);
+  color: var(--color-text-primary);
+}
+
+.section-accent {
+  background-color: var(--color-section-accent);
+  color: var(--color-text-primary);
+}
+
+.section-accent-2 {
+  background-color: var(--color-section-accent-2);
+  color: var(--color-text-primary);
+}
+
+.section-dark {
+  background: linear-gradient(
+    135deg,
+    #312e81 0%,
+    #1e1b4b 50%,
+    #1e1b4b 100%
+  );
+  color: #f8fafc;
+}
+
+.section-footer {
+  background-color: #f8fafc;
+  color: var(--color-text-primary);
+  border-top: 1px solid rgba(226, 232, 240, 0.95);
+}
+
+/* Light-surface cards */
+.card-light {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.card-light:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 4px 12px rgba(79, 70, 229, 0.08),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Film grain overlay */
 .grain::before {
   content: "";
   position: fixed;
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grainShift 9s steps(6) infinite;
 }
@@ -94,29 +211,30 @@ body {
 }
 
 .glass {
-  background: linear-gradient(
-    150deg,
-    rgba(139, 92, 246, 0.08),
-    rgba(22, 16, 39, 0.55) 45%
-  );
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 }
 
 .glass-strong {
-  background: linear-gradient(
-    150deg,
-    rgba(139, 92, 246, 0.14),
-    rgba(17, 11, 33, 0.75) 50%
-  );
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #f4f1fa 30%, #a78bfa 70%, #7c3aed);
+  background: linear-gradient(100deg, #3730a3 20%, #4f46e5 60%, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-light {
+  background: linear-gradient(100deg, #f8fafc 30%, #c7d2fe 70%, #a5b4fc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -126,7 +244,17 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(167, 139, 250, 0.35),
+    rgba(99, 102, 241, 0.2),
+    transparent
+  );
+  height: 1px;
+}
+
+.hairline-dark {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
     transparent
   );
   height: 1px;
@@ -136,4 +264,17 @@ input,
 textarea,
 select {
   outline: none;
+}
+
+.hero-status-dot {
+  animation: heroStatusPulse 3s ease-in-out infinite;
+}
+
+.hero-workflow-line {
+  stroke-dasharray: 6 4;
+  animation: heroWorkflowFlow 2.5s ease-in-out infinite;
+}
+
+.hero-workspace {
+  transform-style: preserve-3d;
 }

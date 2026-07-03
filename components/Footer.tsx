@@ -7,34 +7,34 @@ const cols = [
   {
     title: "Services",
     links: [
-      { label: "Dispatch", href: "/#services" },
-      { label: "Customer Support", href: "/#services" },
-      { label: "Appointment Scheduling", href: "/#services" },
-      { label: "Virtual Assistance", href: "/#services" },
+      { label: "Virtual Assistance", href: "/services/virtual-assistance" },
+      { label: "Dispatch & Logistics", href: "/services/dispatch" },
+      { label: "Customer Support", href: "/services/customer-support" },
+      { label: "AI Automation", href: "/services/ai-automation" },
+      { label: "All Services", href: "/services" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "How we work", href: "/#process" },
-      { label: "Results", href: "/#results" },
+      { label: "Industries", href: "/#industries" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Contact",
     links: [
-      { label: "hello@dexora.co", href: "mailto:hello@dexora.co" },
-      { label: "+1 (416) 000-0000", href: "tel:+14160000000" },
-      { label: "Toronto, ON — Canada", href: "/contact" },
+      { label: "hello@indigotech.co", href: "mailto:hello@indigotech.co" },
+      { label: "Lahore, Pakistan", href: "/contact" },
+      { label: "Serving US & Canada", href: "/contact" },
     ],
   },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink-2">
-      {/* watermark */}
+    <footer className="section-footer relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -bottom-24 opacity-[0.04]"
@@ -46,23 +46,23 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-violet/30">
-                <Image src="/logo.png" alt="Dexora logo" width={32} height={32} className="h-auto w-auto" />
+              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-indigo-100 shadow-sm">
+                <Image src="/logo.png" alt="Indigo Tech Solutions" width={32} height={32} className="h-auto w-auto" />
               </span>
-              <span className="font-display text-2xl tracking-wide text-cream">
-                Dexora
+              <span className="font-sans text-lg font-semibold tracking-tight text-slate-900">
+                Indigo Tech Solutions
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-muted">
-              The back-office partner for service companies across the United
-              States and Canada. Every call answered, every job dispatched,
-              every appointment kept.
+            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-slate-600">
+              Helping businesses scale through smart virtual assistance, dispatch
+              management, and AI automation. Based in Lahore, serving clients
+              across the United States and Canada.
             </p>
           </div>
 
           {cols.map((col) => (
             <div key={col.title}>
-              <h4 className="text-[12px] uppercase tracking-[0.25em] text-violet-soft">
+              <h4 className="text-[12px] uppercase tracking-[0.25em] text-indigo-600">
                 {col.title}
               </h4>
               <ul className="mt-5 space-y-3">
@@ -70,7 +70,7 @@ export default function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-[14px] text-muted transition-colors duration-300 hover:text-cream"
+                      className="text-[14px] text-slate-600 transition-colors duration-300 hover:text-indigo-700"
                     >
                       {l.label}
                     </Link>
@@ -82,9 +82,9 @@ export default function Footer() {
         </div>
 
         <div className="hairline mt-14" />
-        <div className="mt-7 flex flex-col items-center justify-between gap-4 text-[13px] text-muted/70 md:flex-row">
-          <p>&copy; {CURRENT_YEAR} Dexora. All rights reserved.</p>
-          <p>Serving the United States &amp; Canada</p>
+        <div className="mt-7 flex flex-col items-center justify-between gap-4 text-[13px] text-slate-500 md:flex-row">
+          <p>&copy; {CURRENT_YEAR} Indigo Tech Solutions. All rights reserved.</p>
+          <p>Based in Lahore &bull; Serving US &amp; Canada</p>
         </div>
       </div>
     </footer>

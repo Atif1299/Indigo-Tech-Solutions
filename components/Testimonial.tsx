@@ -2,32 +2,34 @@ import Reveal from "./Reveal";
 
 export default function Testimonial() {
   return (
-    <section className="relative mx-auto max-w-4xl px-5 py-24 md:py-32">
-      <Reveal>
-        <figure className="relative text-center">
-          <span
-            aria-hidden
-            className="font-display pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 text-[180px] leading-none text-violet/15"
-          >
-            &ldquo;
-          </span>
-          <blockquote className="font-display relative text-3xl leading-snug tracking-tight text-cream md:text-[2.6rem]">
-            We stopped missing after-hours calls the week Dexora went live.
-            They don&rsquo;t feel like an outsourced desk —{" "}
-            <span className="text-gradient italic">
-              they feel like the sharpest people in our office.
+    <section className="section-white relative py-24 md:py-32">
+      <div className="relative mx-auto max-w-4xl px-5">
+        <Reveal>
+          <figure className="relative text-center">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 font-sans text-[180px] font-semibold leading-none text-indigo-100"
+            >
+              &ldquo;
             </span>
-          </blockquote>
-          <figcaption className="mt-9">
-            <p className="text-[15px] font-medium tracking-wide text-cream">
-              Operations Director
-            </p>
-            <p className="mt-1 text-[13px] uppercase tracking-[0.25em] text-muted">
-              HVAC company &mdash; Ontario, Canada
-            </p>
-          </figcaption>
-        </figure>
-      </Reveal>
+            <blockquote className="relative font-sans text-2xl font-medium leading-snug tracking-tight text-slate-800 md:text-[2rem]">
+              Indigo Tech Solutions transformed our customer support operations.
+              Response times dropped by 60% and our team finally has bandwidth{" "}
+              <span className="text-gradient">
+                to focus on what matters most.
+              </span>
+            </blockquote>
+            <figcaption className="mt-9">
+              <p className="text-[15px] font-semibold tracking-wide text-slate-900">
+                Operations Manager
+              </p>
+              <p className="mt-1 text-[13px] uppercase tracking-[0.25em] text-slate-500">
+                E-commerce Company &mdash; New York, USA
+              </p>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
     </section>
   );
 }

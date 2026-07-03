@@ -32,8 +32,8 @@ export default function MagneticButton({
     "inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-medium tracking-wide transition-colors duration-300";
   const styles =
     variant === "primary"
-      ? "bg-violet text-white shadow-[0_0_40px_rgba(139,92,246,0.35)] hover:bg-[#7c4dff]"
-      : "glass text-cream hover:border-violet-soft/40";
+      ? "bg-indigo-600 text-white shadow-[0_0_40px_rgba(79,70,229,0.35)] hover:bg-indigo-500"
+      : "border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-700";
 
   return (
     <motion.div

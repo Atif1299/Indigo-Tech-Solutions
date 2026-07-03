@@ -1,24 +1,22 @@
-const industries = [
-  "HVAC",
-  "Plumbing",
-  "Towing & Recovery",
-  "Moving Companies",
-  "Electrical",
-  "Cleaning Services",
-  "Locksmiths",
-  "Landscaping",
-  "Garage Doors",
-  "Pest Control",
-  "Roofing",
-  "Appliance Repair",
+const capabilities = [
+  "Virtual Assistance",
+  "Dispatch Management",
+  "Customer Support",
+  "AI Automation",
+  "CRM Management",
+  "Scheduling & Calendar",
+  "Appointment Scheduling",
+  "Workflow Optimization",
+  "E-commerce Support",
+  "Email Management",
 ];
 
 export default function Marquee() {
-  const row = [...industries, ...industries];
+  const row = [...capabilities, ...capabilities];
   return (
-    <section className="relative border-y border-line py-8">
-      <p className="mb-6 text-center text-[12px] uppercase tracking-[0.3em] text-muted">
-        Trusted by service companies in every trade
+    <section className="section-accent-2 relative border-y border-indigo-100 py-8">
+      <p className="mb-6 text-center text-[12px] uppercase tracking-[0.3em] text-indigo-600/70">
+        Comprehensive solutions for modern businesses
       </p>
       <div
         className="overflow-hidden"
@@ -33,10 +31,13 @@ export default function Marquee() {
           {row.map((name, i) => (
             <span
               key={i}
-              className="flex items-center gap-14 whitespace-nowrap font-display text-2xl text-cream/40 transition-colors hover:text-cream/80"
+              className="flex items-center gap-14 whitespace-nowrap font-sans text-xl font-medium text-slate-700/60 transition-colors hover:text-indigo-700"
             >
               {name}
-              <span className="h-1.5 w-1.5 rounded-sm bg-violet/50" aria-hidden />
+              <span
+                className="h-1.5 w-1.5 rounded-sm bg-indigo-500/50"
+                aria-hidden
+              />
             </span>
           ))}
         </div>
